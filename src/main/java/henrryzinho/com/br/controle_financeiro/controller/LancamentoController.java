@@ -1,8 +1,11 @@
 package henrryzinho.com.br.controle_financeiro.controller;
 
+import henrryzinho.com.br.controle_financeiro.dto.LancamentoRequestDTO;
+import henrryzinho.com.br.controle_financeiro.dto.LancamentoResponseDTO;
 import henrryzinho.com.br.controle_financeiro.service.LancamentoService;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/v1/lancamentos")
@@ -13,5 +16,10 @@ public class LancamentoController {
         this.lancamentoService = lancamentoService;
     }
 
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public LancamentoResponseDTO cadastrar(@RequestBody @Valid LancamentoRequestDTO dto){
+        return lancamentoService.cadastrar(dto);
+    }
 
 }

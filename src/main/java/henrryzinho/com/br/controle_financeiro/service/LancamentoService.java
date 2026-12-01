@@ -12,6 +12,8 @@ import henrryzinho.com.br.controle_financeiro.repository.LancamentoRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 public class LancamentoService {
     private final LancamentoRepository lancamentoRepository;
@@ -36,5 +38,16 @@ public class LancamentoService {
                 categoriaSalva.getNome()
         );
         return new LancamentoResponseDTO(lancamentoSalvo.getId(), lancamentoSalvo.getDescricao(), lancamentoSalvo.getValor(), lancamentoSalvo.getData(), lancamentoSalvo.getTipo(), categoriaResponse);
+    }
+
+    @Transactional(readOnly = true)
+    public List<LancamentoResponseDTO> listar() {
+          List<Lancamento> lancamentos = lancamentoRepository.findAll();
+        return lancamentos.stream()
+                .map(lancamento -> new LancamentoResponseDTO(lancamento.getId(), lancamento.getDescricao(), lancamento.getValor(), lancamento.getData(), lancamento.getTipo(), new CategoriaResponseDTO(
+                        lancamento.getCategoria().getId(),
+                        lancamento.getCategoria().getNome()
+                )))
+                .toList();
     }
 }

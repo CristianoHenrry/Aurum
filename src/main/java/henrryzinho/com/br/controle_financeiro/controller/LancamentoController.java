@@ -7,6 +7,8 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/v1/lancamentos")
 public class LancamentoController {
@@ -18,8 +20,13 @@ public class LancamentoController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public LancamentoResponseDTO cadastrar(@RequestBody @Valid LancamentoRequestDTO dto){
+    public LancamentoResponseDTO cadastrar(@RequestBody @Valid LancamentoRequestDTO dto) {
         return lancamentoService.cadastrar(dto);
+    }
+
+    @GetMapping
+    public List<LancamentoResponseDTO> listar() {
+        return lancamentoService.listar();
     }
 
 }

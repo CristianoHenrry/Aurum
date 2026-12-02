@@ -93,6 +93,13 @@ public class LancamentoServiceTest {
         assertEquals(2, resposta.size());
         assertEquals(passagemRecife.getDescricao(), resposta.get(0).descricao());
         assertEquals(passagemSalvador.getDescricao(), resposta.get(1).descricao());
+
+        assertEquals(1L, resposta.get(0).categoria().id());
+        assertEquals(viagem.getNome(), resposta.get(0).categoria().nome());
+        assertEquals(viagem.getId(), resposta.get(1).categoria().id());
+        assertEquals(viagem.getNome(), resposta.get(1).categoria().nome());
+
+        verify(lancamentoRepository).findAll();
     }
 
 }
